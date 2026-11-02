@@ -150,6 +150,18 @@
 - [ ] The distribution ZIP excludes `Source/`, `tools/`, `docs/`, `.git/`, PDB files and intermediate build folders.
 - [ ] Extracting the distribution ZIP into a temporary local `Mods` folder passes a final startup smoke test.
 
+## Slave escape/rebellion regression (1.0.11)
+
+- [x] User confirmed the slave escape/rebellion fix passes in-game testing (2026-11-02).
+
+Prepared test ZIP `dist/DefensiveStances-1.0.11.zip`. Forced Release rebuild using the cached RimWorld 1.6.4871 reference assemblies passed with zero warnings/errors; XML parsing, translations and ZIP/runtime file hashes passed. Game API inspection confirmed `SlaveIsSecure` covers mental states, released/escaping slaves and lord-driven slave rebellions. User reported successful in-game tests of version 1.0.11 on 2026-11-02. Validated source is prepared for Git tag v1.0.11; no Workshop upload has been performed by the agent.
+
+- [ ] With an enslaved pawn configured to **Flee to safe area**, reproduce its escape/rebellion and order colonists to attack it: the slave never switches to the mod's shelter job, including after repeated hits.
+- [ ] Repeat with the global alarm active and with a slave already sheltered before the rebellion: its previous allowed area is restored and the alarm continues to shelter other controllable pawns.
+- [ ] Save/reload during the rebellion: no shelter redirection or safe-area reachability warnings target the rebel.
+- [ ] Subdue and recover/recapture the slave: its doctrine remains configured; normal sheltering resumes when it is back under player control and danger or the global alarm warrants it.
+- [ ] Confirm ordinary slaves and colonists still shelter normally, while mental-state jobs retain control.
+
 ## RimWorld 1.7 unstable compatibility
 
 Preparation for 1.0.10: XML parsing, version-to-content mappings and translations pass validation. Build succeeded without warnings or errors using cached RimWorld 1.6 reference assemblies from `C:\Users\diabl\.nuget\packages\krafs.rimworld.ref\1.6.4871\ref\net472`. Created `dist/DefensiveStances-1.0.10.zip` and installed runtime files in `D:\SteamLibrary\steamapps\common\RimWorld\Mods\DefensiveStances`. ZIP contents match the installed files; mod version 1.0.10, DLL version 1.0.10.0, both game-version mappings and Workshop ID 3736956609 were verified. User confirmed the rebuilt 1.0.10 package passed in-game testing on RimWorld 1.7 unstable on 2026-10-14. No Workshop upload was performed by the agent.

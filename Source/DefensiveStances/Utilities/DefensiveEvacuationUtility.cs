@@ -20,6 +20,12 @@ namespace DefensiveStances.Utilities
             bool globalEmergency = false)
         {
             job = null;
+            if (!DefensiveBehaviorUtility.CanApplyAutomaticBehavior(pawn))
+            {
+                SuspendEvacuation(state);
+                return false;
+            }
+
             if (pawn?.playerSettings == null || state == null || safeArea == null || safeArea.Map != pawn.Map)
             {
                 return false;
@@ -98,6 +104,12 @@ namespace DefensiveStances.Utilities
         internal static void MaintainSafeAreaContainment(DefensivePawnState state)
         {
             Pawn pawn = state?.pawn;
+            if (!DefensiveBehaviorUtility.CanApplyAutomaticBehavior(pawn))
+            {
+                SuspendEvacuation(state);
+                return;
+            }
+
             Area safeArea = state?.evacuationArea;
             if (pawn?.playerSettings == null || pawn.jobs == null || state?.evacuationActive != true || !pawn.Spawned)
             {
@@ -173,6 +185,14 @@ namespace DefensiveStances.Utilities
 
             pawn.jobs.StartJob(CreateGotoSafeAreaJob(destination), JobCondition.InterruptForced);
             LogContainmentRecovery(pawn, state, "redirected back into a safe area while evacuation remains active.");
+        }
+
+        internal static void SuspendEvacuation(DefensivePawnState state)
+        {
+            StopEvacuationMovementIfNecessary(state?.pawn);
+            RestorePreviousArea(state);
+            state?.ClearEvacuationFailure();
+            state?.ClearAggression();
         }
 
         internal static void RestorePreviousArea(DefensivePawnState state)
@@ -454,7 +474,7 @@ namespace DefensiveStances.Utilities
 
         private static bool CanInterruptForEvacuation(Pawn pawn, DefensivePawnState state, bool globalEmergency)
         {
-            return pawn?.playerSettings != null
+            return DefensiveBehaviorUtility.CanApplyAutomaticBehavior(pawn)
                 && pawn.jobs != null
                 && pawn.Spawned
                 && !pawn.Downed

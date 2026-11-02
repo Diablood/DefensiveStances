@@ -9,7 +9,7 @@ namespace DefensiveStances.Utilities
     {
         internal static void RecordDirectAttack(Thing aggressor, Pawn defender)
         {
-            if (defender == null
+            if (!DefensiveBehaviorUtility.CanApplyAutomaticBehavior(defender)
                 || aggressor == null
                 || aggressor == defender
                 || defender.Drafted

@@ -20,7 +20,10 @@ namespace DefensiveStances.Patches
 
         private static bool Prefix(Pawn pawn, ref Job __result)
         {
-            if (!DefensiveBehaviorUtility.CanConfigure(pawn) || PawnUtility.PlayerForcedJobNowOrSoon(pawn) || pawn.Downed)
+            if (!DefensiveBehaviorUtility.CanConfigure(pawn)
+                || !DefensiveBehaviorUtility.CanApplyAutomaticBehavior(pawn)
+                || PawnUtility.PlayerForcedJobNowOrSoon(pawn)
+                || pawn.Downed)
             {
                 return true;
             }

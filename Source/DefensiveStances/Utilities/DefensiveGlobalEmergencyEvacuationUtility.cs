@@ -6,9 +6,7 @@ namespace DefensiveStances.Utilities
     {
         internal static bool IsControllablePawn(Pawn pawn)
         {
-            return pawn?.Spawned == true
-                && pawn.playerSettings != null
-                && pawn.IsPlayerControlled;
+            return DefensiveBehaviorUtility.CanApplyAutomaticBehavior(pawn);
         }
     }
 }

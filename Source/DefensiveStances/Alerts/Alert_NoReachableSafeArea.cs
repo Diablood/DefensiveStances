@@ -54,7 +54,9 @@ namespace DefensiveStances.Alerts
                             && !pawn.Drafted
                             && DefensiveGlobalEmergencyEvacuationUtility.IsControllablePawn(pawn));
                     // Being inside shelter takes precedence over the ability to move there.
-                    if (!shouldEvaluate || safeArea[pawn.Position])
+                    if (!shouldEvaluate
+                        || !DefensiveBehaviorUtility.CanApplyAutomaticBehavior(pawn)
+                        || safeArea[pawn.Position])
                     {
                         continue;
                     }

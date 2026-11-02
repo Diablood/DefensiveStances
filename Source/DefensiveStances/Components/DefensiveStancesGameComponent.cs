@@ -287,6 +287,12 @@ namespace DefensiveStances.Components
         private void MaintainEvacuation(DefensivePawnState state)
         {
             Pawn pawn = state.pawn;
+            if (!DefensiveBehaviorUtility.CanApplyAutomaticBehavior(pawn))
+            {
+                DefensiveEvacuationUtility.SuspendEvacuation(state);
+                return;
+            }
+
             if (pawn?.playerSettings == null || !pawn.Spawned)
             {
                 DefensiveEvacuationUtility.RestorePreviousArea(state);

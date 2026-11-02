@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.11-dev
+
+- Suspend automatic defensive doctrines for escaping or rebelling slaves and pawns in mental states, including rebellions controlled by a lord without a mental state.
+- Release active shelter containment and restore the previous allowed area while automatic defensive behavior is suspended.
+- Keep the configured doctrine for use after the pawn returns to player control; the global alarm remains enabled for other pawns.
+
 ## 1.0.10-dev
 
 - Declare compatibility with RimWorld 1.7 unstable following user-reported in-game compatibility, while retaining RimWorld 1.6 support.
