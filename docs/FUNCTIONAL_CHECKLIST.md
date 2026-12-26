@@ -150,6 +150,29 @@
 - [ ] The distribution ZIP excludes `Source/`, `tools/`, `docs/`, `.git/`, PDB files and intermediate build folders.
 - [ ] Extracting the distribution ZIP into a temporary local `Mods` folder passes a final startup smoke test.
 
+## Drafted self-defense regression (1.0.12)
+
+After the user's successful reported-case test, updated `About/Preview.png` to show only `1.7`, as requested. Visually checked the final 960 x 600 PNG (612,618 bytes), refreshed the ZIP and installed preview, and verified their SHA256 hashes match. Preserved the installed Workshop identity and backed up the prior preview in `dist/preview-backup-1.0.12/`. Packaging now rejects previews at or above 1,000,000 bytes; the rejection path was checked with a simulated oversized image. No Workshop upload has been performed.
+
+Prepared `dist/DefensiveStances-1.0.12.zip`. Forced Release rebuild against cached RimWorld 1.6.4871 reference assemblies passed with zero warnings/errors; XML parsing, translations, DLL version 1.0.12.0 and ZIP/runtime file hashes passed. Verified the new `JobDriver_Wait.CheckForAutoAttack` Harmony target signature against both the 1.6 reference assembly and the installed game assembly. Installed the test package in `D:\SteamLibrary\steamapps\common\RimWorld\Mods\DefensiveStances` using `tools/package-release.ps1 -SkipBuild -CopyToMods`. There was no existing installation at that path to back up, and the game was not running. Installed files match the ZIP, DLL version is 1.0.12.0, and the existing repository Workshop ID was preserved. The user confirmed that the drafted colonist defends itself against the berserk prisoner. Additional regressions below remain separate checks; no Workshop upload has been performed by the agent. Final verification confirmed the installed mod, ZIP and repository runtime files match, with no development or unexpected files in the installed copy. This local version is ready for the user to upload to the existing Workshop item.
+
+- [x] User confirmed the reported case: the drafted colonist retaliates against the berserk prisoner.
+
+Mandatory reported-case test:
+
+- [ ] Select **Self-defense only**, draft a colonist, place it next to a berserk prisoner and let the prisoner attack: the colonist retaliates in melee while remaining at its assigned position. Repeat unarmed and with a melee weapon.
+
+Additional regressions:
+
+- [ ] Before receiving a direct attack, the drafted pawn does not autonomously attack that prisoner or another nearby hostile.
+- [ ] Ranged retaliation targets only the recent direct aggressor, from the current position with fire-at-will enabled; disabling fire-at-will blocks ranged retaliation but still allows adjacent melee retaliation.
+- [ ] If the aggressor leaves melee reach or ranged line of sight/range, the pawn holds position without pursuing.
+- [ ] Manual move and attack orders remain effective, including manual attacks against a different target.
+- [ ] Downing the aggressor or ending its hostility stops retaliation; standing up later without a new attack does not restart the cleared incident.
+- [ ] Undraft after receiving attacks while drafted: ordinary work resumes without chasing the remembered aggressor. A new attack after undrafting can trigger normal self-defense.
+- [ ] Save/reload while holding a drafted position: only a valid recent direct aggressor can trigger retaliation.
+- [ ] Vanilla **Attack**, **Ignore** and **Flee** behavior remains unchanged; escaping slaves and pawns in mental states remain outside automatic doctrines.
+
 ## Slave escape/rebellion regression (1.0.11)
 
 - [x] User confirmed the slave escape/rebellion fix passes in-game testing (2026-11-02).

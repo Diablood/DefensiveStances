@@ -15,6 +15,12 @@ $distPath = Join-Path $root "dist"
 $stagePath = Join-Path $distPath "stage"
 $packageRoot = Join-Path $stagePath "DefensiveStances"
 $translationValidator = Join-Path $root "tools\validate-translations.ps1"
+$previewPath = Join-Path $root "About\Preview.png"
+
+# Keep the Workshop preview below Steam's 1 MB limit, using a conservative byte budget.
+if ((Get-Item -LiteralPath $previewPath).Length -ge 1000000) {
+    throw "Workshop preview must be smaller than 1,000,000 bytes: $previewPath"
+}
 
 if ($SkipBuild) {
     & $translationValidator

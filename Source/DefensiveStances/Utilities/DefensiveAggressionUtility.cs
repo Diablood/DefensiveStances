@@ -12,7 +12,6 @@ namespace DefensiveStances.Utilities
             if (!DefensiveBehaviorUtility.CanApplyAutomaticBehavior(defender)
                 || aggressor == null
                 || aggressor == defender
-                || defender.Drafted
                 || !GenHostility.HostileTo(aggressor, defender))
             {
                 return;
@@ -30,7 +29,7 @@ namespace DefensiveStances.Utilities
                 return;
             }
 
-            if (state.mode == DefensiveBehaviorMode.FleeToSafeArea)
+            if (!defender.Drafted && state.mode == DefensiveBehaviorMode.FleeToSafeArea)
             {
                 DefensiveEvacuationUtility.TryStartImmediateEvacuation(defender, state);
             }

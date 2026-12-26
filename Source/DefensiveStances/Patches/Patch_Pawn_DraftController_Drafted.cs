@@ -10,9 +10,11 @@ namespace DefensiveStances.Patches
         private static void Postfix(Pawn_DraftController __instance)
         {
             DefensiveStancesGameComponent component = DefensiveStancesGameComponent.Current;
+            // Both transitions close the incident: attacks received while holding a drafted
+            // position must not cause automatic pursuit after the pawn is undrafted.
+            component?.GetPawnState(__instance.pawn, false)?.ClearAggression();
             if (__instance.Drafted)
             {
-                component?.GetPawnState(__instance.pawn, false)?.ClearAggression();
                 return;
             }
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.12-dev
+
+- Update the Workshop preview badge to show RimWorld 1.7, and reject oversized preview images during packaging.
+- Allow drafted pawns using **Self-defense only** to retaliate in place against a recent direct aggressor, including a berserk prisoner.
+- Use adjacent melee attacks or ranged shots from the current position while holding a drafted combat position; respect fire-at-will for ranged retaliation and leave manual movement/attack jobs intact.
+- Clear remembered aggression on both drafting and undrafting so drafted retaliation cannot trigger automatic pursuit after release.
+
 ## 1.0.11-dev
 
 - Suspend automatic defensive doctrines for escaping or rebelling slaves and pawns in mental states, including rebellions controlled by a lord without a mental state.

@@ -14,6 +14,8 @@ When danger reaches that pawn, ordinary automatic work is interrupted and the pa
 
 The pawn ignores nearby hostiles until directly attacked, then retaliates against the aggressor. Direct ranged misses, shots intercepted by cover and missed or dodged melee attacks count as attacks. Automatic melee retaliation respects the pawn's vanilla allowed area; ranged retaliation can fire at an aggressor outside that area only when the pawn can shoot from its current position.
 
+Drafted pawns holding position can retaliate against their direct aggressor without moving. Ranged retaliation respects fire-at-will, and manual movement and attack orders retain control.
+
 ## Dedicated safe areas
 
 Safe areas are independent from stockpiles, growing zones and normal allowed areas. They can overlap ordinary zones, and one map can contain several disconnected shelters.

@@ -4,7 +4,7 @@
 
 Repository: `https://github.com/Diablood/DefensiveStances`
 
-Current development hotfix: `1.0.11-dev`, based on the validated `1.0.0` stable release.
+Current development hotfix: `1.0.12-dev`, based on the validated `1.0.0` stable release.
 
 ## Features
 
@@ -14,6 +14,8 @@ The existing RimWorld hostility-response dropdown receives two new choices:
 
 - **Flee to safe area**: a pawn locally exposed to danger interrupts ordinary automatic work, reaches a dedicated safe-area cell and stays sheltered while hostile threats remain active on the map.
 - **Self-defense only**: a pawn ignores nearby enemies until directly attacked, then retaliates against the aggressor. Direct ranged misses, shots absorbed by cover and missed or dodged melee attacks are recognized. Automatic melee retaliation respects the pawn's vanilla allowed area; ranged retaliation may target an aggressor outside that area only when the pawn can shoot from its current position.
+
+While drafted and holding position, **Self-defense only** allows retaliation against the direct aggressor without moving or replacing player orders. Adjacent attackers can be struck in melee; ranged retaliation requires fire-at-will. Drafting and undrafting clear the remembered aggressor to prevent automatic pursuit across those transitions.
 
 Vanilla **Ignore**, **Attack** and **Flee** remain unchanged.
 

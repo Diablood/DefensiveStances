@@ -23,6 +23,7 @@ The user performs the in-game tests of the fix or addition after packaging (and 
 - [ ] Parse every XML file successfully.
 - [ ] Confirm that `.editorconfig` formatting remains at four spaces where applicable.
 - [ ] Confirm that `About/Preview.png` renders correctly.
+- [ ] Confirm that `About/Preview.png` is smaller than 1,000,000 bytes; packaging rejects larger previews.
 - [ ] Confirm that `About/ModIcon.png` is the project-specific red-and-black demon icon and has not been replaced.
 - [ ] Confirm that `About/PublishedFileId.txt` is present before updating the existing Steam Workshop item.
 

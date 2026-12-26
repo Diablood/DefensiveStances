@@ -7,6 +7,50 @@ namespace DefensiveStances.Utilities
 {
     internal static class DefensiveResponseJobFactory
     {
+        internal static void TryRetaliateWhileHoldingDraftedPosition(Pawn pawn, DefensivePawnState state)
+        {
+            if (!DefensiveBehaviorUtility.CanApplyAutomaticBehavior(pawn)
+                || !pawn.Drafted
+                || pawn.CurJob?.def != JobDefOf.Wait_Combat
+                || pawn.Downed
+                || !pawn.kindDef.canMeleeAttack
+                || pawn.WorkTagIsDisabled(WorkTags.Violent)
+                || pawn.stances == null
+                || pawn.stances.FullBodyBusy
+                || PawnUtility.IsCarryingPawn(pawn))
+            {
+                return;
+            }
+
+            Thing aggressor;
+            if (!state.TryGetRecentAggressor(pawn, out aggressor))
+            {
+                return;
+            }
+
+            // Attack with verbs only: never replace a player order or start a pursuit job.
+            // Drafted pawns follow player positioning, independently of allowed-area limits.
+            if (pawn.CanReachImmediate(aggressor, PathEndMode.Touch))
+            {
+                pawn.meleeVerbs?.TryMeleeAttack(aggressor);
+                return;
+            }
+
+            if (pawn.CurJob.canUseRangedWeapon != true || pawn.drafter?.FireAtWill != true)
+            {
+                return;
+            }
+
+            Verb verb = pawn.TryGetAttackVerb(aggressor, !pawn.IsColonist);
+            if (verb != null
+                && !verb.IsMeleeAttack
+                && !verb.ApparelPreventsShooting()
+                && verb.CanHitTarget(aggressor))
+            {
+                pawn.TryStartAttack(aggressor);
+            }
+        }
+
         internal static Job TryCreateSelfDefenseJob(Pawn pawn, DefensivePawnState state)
         {
             if (pawn.Drafted)
