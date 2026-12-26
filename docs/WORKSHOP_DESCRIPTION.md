@@ -14,7 +14,7 @@ When danger reaches that pawn, ordinary automatic work is interrupted and the pa
 
 The pawn ignores nearby hostiles until directly attacked, then retaliates against the aggressor. Direct ranged misses, shots intercepted by cover and missed or dodged melee attacks count as attacks. Automatic melee retaliation respects the pawn's vanilla allowed area; ranged retaliation can fire at an aggressor outside that area only when the pawn can shoot from its current position.
 
-Drafted pawns holding position can retaliate against their direct aggressor without moving. Ranged retaliation respects fire-at-will, and manual movement and attack orders retain control.
+These doctrines apply only to undrafted pawns. Drafted pawns use vanilla combat, automatic targeting, fire-at-will settings and manual orders regardless of the selected doctrine.
 
 ## Dedicated safe areas
 

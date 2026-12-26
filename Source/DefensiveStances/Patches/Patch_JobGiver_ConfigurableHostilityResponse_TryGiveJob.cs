@@ -22,6 +22,7 @@ namespace DefensiveStances.Patches
         {
             if (!DefensiveBehaviorUtility.CanConfigure(pawn)
                 || !DefensiveBehaviorUtility.CanApplyAutomaticBehavior(pawn)
+                || pawn.Drafted
                 || PawnUtility.PlayerForcedJobNowOrSoon(pawn)
                 || pawn.Downed)
             {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.13-dev
+
+- Restore full vanilla automatic combat for drafted pawns regardless of the selected defensive doctrine; remove the 1.0.12 override that limited attacks to a recent direct aggressor.
+- Restrict custom hostility-response jobs and aggression tracking to undrafted pawns; keep drafting/undrafting disengagement cleanup.
+- Preserve the slave escape/rebellion guards and undrafted self-defense behavior.
+
 ## 1.0.12-dev
 
 - Update the Workshop preview badge to show RimWorld 1.7, and reject oversized preview images during packaging.

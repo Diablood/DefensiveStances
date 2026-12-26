@@ -150,7 +150,21 @@
 - [ ] The distribution ZIP excludes `Source/`, `tools/`, `docs/`, `.git/`, PDB files and intermediate build folders.
 - [ ] Extracting the distribution ZIP into a temporary local `Mods` folder passes a final startup smoke test.
 
-## Drafted self-defense regression (1.0.12)
+## Vanilla drafted combat regression (1.0.13)
+
+- [x] User confirmed drafted pawns automatically attack enemies in range as in vanilla.
+
+Prepared `dist/DefensiveStances-1.0.13.zip`. Forced Release rebuild against cached RimWorld 1.6.4871 references passed with zero warnings/errors; XML parsing, translations, DLL version 1.0.13.0 and packaged/runtime file hashes passed. Inspected the compiled assembly to confirm the drafted auto-attack patch and helper are absent and both custom hostility-response and aggression-recording entry points check `Drafted`. The user confirmed that drafted pawns again attack enemies in range as in vanilla. Installed the test package in `D:\SteamLibrary\steamapps\common\RimWorld\Mods\DefensiveStances` using `tools/package-release.ps1 -SkipBuild -CopyToMods`. The previous installation was backed up and hash-verified in `dist/deployment-backup-before-1.0.13/`. Verified installed files against the ZIP, DLL version 1.0.13.0, preserved Workshop ID 3736956609 and absence of the old drafted auto-attack patch in the deployed DLL. The reported regression passed user testing; additional scenarios below remain separate checks. No Workshop upload has been performed by the agent.
+
+- [ ] Select **Self-defense only**, draft a ranged pawn with fire-at-will enabled and place a valid enemy in range/line of sight: vanilla automatic fire starts without requiring the enemy to attack first.
+- [ ] Repeat with **Flee to safe area** selected: drafted combat remains vanilla and the pawn does not shelter automatically.
+- [ ] Disable fire-at-will: automatic ranged fire respects that setting; explicit attack/move orders remain effective. Adjacent melee behavior matches vanilla.
+- [ ] Repeat the berserk-prisoner scenario with a drafted colonist: vanilla combat handles attacks, without the mod filtering targets to a remembered aggressor.
+- [ ] Undraft: selected doctrine resumes, with no remembered-aggressor pursuit across the transition. A new direct attack can trigger undrafted self-defense.
+- [ ] Confirm escaping/rebelling slaves and mental-state pawns still do not enter shelter jobs; global alarm still leaves drafted combat under vanilla control.
+- [ ] Save/reload an existing 1.0.12 save: selected doctrines remain and drafted automatic targeting is vanilla.
+
+## Drafted self-defense regression (1.0.12, superseded by 1.0.13)
 
 After the user's successful reported-case test, updated `About/Preview.png` to show only `1.7`, as requested. Visually checked the final 960 x 600 PNG (612,618 bytes), refreshed the ZIP and installed preview, and verified their SHA256 hashes match. Preserved the installed Workshop identity and backed up the prior preview in `dist/preview-backup-1.0.12/`. Packaging now rejects previews at or above 1,000,000 bytes; the rejection path was checked with a simulated oversized image. No Workshop upload has been performed.
 
